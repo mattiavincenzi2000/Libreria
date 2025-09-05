@@ -1,3 +1,4 @@
+from datetime import timedelta
 class Prestito:
     persona= None
     libro= None

@@ -1,3 +1,6 @@
+import libro as lb
+import persona as pn
+import libreria as lib
 def aggiungi_libro(libreria):
     try:
         id_libro= input("Id libro: ")
@@ -5,7 +8,7 @@ def aggiungi_libro(libreria):
         autore= input("Autore: ")
         anno_di_pubblicazione= int(input("Anno di pubblicazione: "))
         disponibilita = int(input("Numero di copie disponibili: "))
-        libro= Libro(id_libro, titolo, autore, anno_di_pubblicazione, disponibilita)
+        libro= lb.Libro(id_libro, titolo, autore, anno_di_pubblicazione, disponibilita)
         libreria.aggiungi_libro(libro)
     except Exception as e:
         print("Error: "+ e.__str__())
@@ -15,7 +18,7 @@ def aggiungi_persona(libreria):
         nome = input("Nome: ")
         cognome = input("Cognome: ")
         numero_di_tessera = int(input("Numero di tessera: "))
-        persona = Persona(nome, cognome, numero_di_tessera)
+        persona = pn.Persona(nome, cognome, numero_di_tessera)
         libreria.aggiungi_lista_persona(persona)
     except Exception as e:
         print("Errore: " + e.__str__())
@@ -27,7 +30,7 @@ def rimuovi_libro(libreria):
         autore = input("Autore: ")
         anno_di_pubblicazione = int(input("Anno di pubblicazione: "))
         disponibilita = int(input("Numero di copie disponibili: "))
-        libro = Libro(id_libro, titolo, autore, anno_di_pubblicazione, disponibilita)
+        libro = lb.Libro(id_libro, titolo, autore, anno_di_pubblicazione, disponibilita)
         libreria.rimuovi_libro(libro)
     except Exception as e:
         print("Errore: " + e.__str__())
@@ -52,7 +55,7 @@ def richiedi_un_prestito(libreria):
         cognome = input("Cognome: ")
         numero_di_tessera = int(input("Numero di tessera: "))
         giorni = int(input("Giorni di prestito: "))
-        persona = Persona(nome, cognome, numero_di_tessera)
+        persona = pn.Persona(nome, cognome, numero_di_tessera)
         libreria.prendi_in_prestito(titolo, autore, persona, giorni)
     except Exception as e:
         print("Errore: " + e.__str__())
@@ -72,7 +75,7 @@ def libri_disponibili(libreria):
 def libri_in_prestito(libreria):
     libreria.libri_in_prestito()
 
-libreria= Libreria()
+libreria= lib.Libreria()
 while True:
     print("1. Aggiungi libro")
     print("2. Aggiungi persona")

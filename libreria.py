@@ -1,3 +1,8 @@
+import prestito as pr
+import datetime as dt
+import libro as lb
+import os
+import persona as pn
 class Libreria:
 
     items = []
@@ -27,7 +32,7 @@ class Libreria:
             print("Il libro non ha disponibilità")
             return
         libro.disponibilita -= 1
-        prestito= Prestito(persona, libro, dt.datetime.now(), giorni)
+        prestito= pr.Prestito(persona, libro, dt.datetime.now(), giorni)
         self.prestiti.append(prestito)
         self.libri_prestito()
 
@@ -122,7 +127,7 @@ class Libreria:
                 autore= elemento[2].strip().capitalize()
                 anno_di_pubblicazione= int(elemento[3].strip())
                 disponibilita= int(elemento[4].strip())
-                libro= Libro(id_libro, titolo, autore, anno_di_pubblicazione, disponibilita)
+                libro= lb.Libro(id_libro, titolo, autore, anno_di_pubblicazione, disponibilita)
                 self.items.append(libro)
             except Exception as e:
                 print("Errore: "+ e.__str__())
@@ -151,7 +156,7 @@ class Libreria:
                 nome= elemento[0].strip().capitalize()
                 cognome= elemento[1].strip().capitalize()
                 numero_di_tessera= int(elemento[2].strip().capitalize())
-                persona= Persona(nome, cognome,numero_di_tessera)
+                persona= pn.Persona(nome, cognome,numero_di_tessera)
                 self.persone.append(persona)
             except Exception as e:
                 print("Errore: " + e.__str__())
@@ -189,7 +194,7 @@ class Libreria:
                 persona= self.ricerca_persona_per_numero_di_tessera(numero_di_tessera)
                 if persona == None:
                     continue
-                prestito= Prestito(libro, persona, data_prestito, giorni_di_prestito)
+                prestito= pr.Prestito(libro, persona, data_prestito, giorni_di_prestito)
                 self.prestiti.append(prestito)
             except Exception as e:
                 print("Errore: " + e.__str__())
